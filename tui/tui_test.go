@@ -6,7 +6,7 @@ import (
 
 	"github.com/charmbracelet/lipgloss"
 
-	"equrv/settings"
+	"github.com/axshx/equrv/settings"
 )
 
 func TestLayoutsFit(t *testing.T) {
