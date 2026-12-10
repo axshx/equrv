@@ -8,7 +8,7 @@ license=('MIT')
 depends=('glibc' 'pipewire' 'wireplumber')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('12f7221dd5b318438e5bbb087f7eec07e1edeaa85da02e0202664f04aed599f8')
+sha256sums=('9c589d99f0845cf02bd4a6f6593aacec83e74853f01edefff12a576f9e651d63')
 
 build() {
   cd "$pkgname-$pkgver"
