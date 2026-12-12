@@ -103,3 +103,7 @@ EQURV_INTEGRATION=1 go test -race ./pipewire   # uses a private PipeWire server
 ```
 
 Settings and presets are stored in `~/.local/state/equrv/state.json`.
+
+## License
+
+Copyright (c) 2026 axshx. [GPL-3.0](LICENSE).

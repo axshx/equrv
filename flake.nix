@@ -29,7 +29,7 @@
           meta = {
             description = "A 10-band PipeWire equalizer with a terminal UI";
             homepage = "https://github.com/axshx/equrv";
-            license = pkgs.lib.licenses.mit;
+            license = pkgs.lib.licenses.gpl3Only;
             platforms = pkgs.lib.platforms.linux;
             mainProgram = "equrv";
           };
