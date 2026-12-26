@@ -23,6 +23,10 @@ Nix:
 nix profile install github:axshx/equrv
 ```
 
+Prebuilt: download the x86_64 binary from the
+[latest release](https://github.com/axshx/equrv/releases/latest), unpack it and put
+`equrv` in `~/.local/bin`. Needs glibc 2.39 or newer.
+
 Elsewhere, install it with Cargo. Needs Rust 1.88 or newer (use [rustup](https://rustup.rs)
 if your distro's is older), `pkg-config`, a C compiler and the PipeWire headers.
 
