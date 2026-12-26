@@ -23,8 +23,8 @@ Nix:
 nix profile install github:axshx/equrv
 ```
 
-Elsewhere, install it with Cargo. Needs Rust, `pkg-config`, a C compiler and the
-PipeWire headers (Debian/Ubuntu: `sudo apt install cargo pkg-config gcc libpipewire-0.3-dev`).
+Elsewhere, install it with Cargo. Needs Rust 1.88 or newer (use [rustup](https://rustup.rs)
+if your distro's is older), `pkg-config`, a C compiler and the PipeWire headers.
 
 ```sh
 cargo install --git https://github.com/axshx/equrv
