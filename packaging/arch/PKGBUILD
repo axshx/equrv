@@ -9,7 +9,7 @@ depends=('glibc' 'pipewire' 'wireplumber')
 makedepends=('cargo' 'pkgconf')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('9c589d99f0845cf02bd4a6f6593aacec83e74853f01edefff12a576f9e651d63')
+sha256sums=('5e1ef7b72fd73c940414b5c2834fad84932e5d48d6c39821dc38cda204d0557b')
 
 prepare() {
   cd "$pkgname-$pkgver"
