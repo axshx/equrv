@@ -1,9 +1,13 @@
 [package]
 name = "equrv"
-version = "0.3.1"
+version = "0.3.2"
 edition = "2024"
+rust-version = "1.88"
 description = "A 10-band PipeWire equalizer with a terminal UI"
 license = "GPL-3.0-only"
+repository = "https://github.com/axshx/equrv"
+keywords = ["pipewire", "equalizer", "audio", "tui", "ratatui"]
+categories = ["command-line-utilities", "multimedia::audio"]
 
 [dependencies]
 anyhow = "1"

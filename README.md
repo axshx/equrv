@@ -1,8 +1,8 @@
 # equrv
 
-A 10-band equaliser for PipeWire, with a terminal UI and CLI. A small daemon
+A 10-band equalizer for PipeWire, with a terminal UI and CLI. A small daemon
 puts the EQ in front of your default output, so everything you play gets
-equalised and your volume keys keep working as before.
+equalized and your volume keys keep working as before.
 
 ![equrv demo](contrib/demo.gif)
 
@@ -31,7 +31,7 @@ Elsewhere, install it with Cargo. Needs Rust 1.88 or newer (use [rustup](https:/
 if your distro's is older), `pkg-config`, a C compiler and the PipeWire headers.
 
 ```sh
-cargo install --git https://github.com/axshx/equrv
+cargo install equrv
 ```
 
 It lands in `~/.cargo/bin`; run `cargo uninstall equrv` to remove it.
