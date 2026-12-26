@@ -13,11 +13,11 @@ pub struct Args {
     #[arg(long)]
     pub daemon: bool,
 
-    /// Color theme for the TUI
+    /// Colour theme for the TUI
     #[arg(long, default_value = "terminal")]
     pub theme: String,
 
-    /// Custom JSON palette file for the TUI
+    /// Custom JSON colour palette file for the TUI
     #[arg(long)]
     pub theme_file: Option<PathBuf>,
 

@@ -78,5 +78,5 @@ fn parse_color(value: &str) -> Result<Color> {
     if let Ok(index) = value.parse::<u8>() {
         return Ok(Color::Indexed(index));
     }
-    bail!("theme colors must be ANSI indexes (0–255) or #rrggbb");
+    bail!("theme colours must be ANSI indexes (0–255) or #rrggbb");
 }
