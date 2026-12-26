@@ -1,4 +1,4 @@
-# go build -o bin/equrv . && vhs contrib/demo.tape
+# cargo build --release && vhs contrib/demo.tape
 
 Output contrib/demo.gif
 
@@ -13,11 +13,11 @@ Set TypingSpeed 70ms
 
 # separate state so recording doesn't change your settings
 Env XDG_STATE_HOME "/tmp/equrv-demo"
-Env PATH "./bin:/usr/bin:/bin"
+Env PATH "./target/release:/usr/bin:/bin"
 
 Hide
-Type "rm -rf /tmp/equrv-demo; equrv --daemon >/dev/null 2>&1 & sleep 1; clear" Enter
-Sleep 1.5s
+Type "rm -rf /tmp/equrv-demo; clear" Enter
+Sleep 500ms
 Show
 
 Type "equrv --theme catppuccin" Sleep 400ms Enter
@@ -51,5 +51,5 @@ Type "b" Sleep 1s
 Type "q" Sleep 300ms
 
 Hide
-Type "kill %1; rm -rf /tmp/equrv-demo" Enter
+Type "rm -rf /tmp/equrv-demo" Enter
 Sleep 500ms
