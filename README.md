@@ -1,8 +1,8 @@
 # equrv
 
-A 10-band equalizer for PipeWire, with a terminal UI and CLI. A small daemon
+A 10-band equaliser for PipeWire, with a terminal UI and CLI. A small daemon
 puts the EQ in front of your default output, so everything you play gets
-equalized and your volume keys keep working as before.
+equalised and your volume keys keep working as before.
 
 ![equrv demo](contrib/demo.gif)
 
