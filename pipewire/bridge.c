@@ -118,7 +118,7 @@ void eq_close(struct eq_backend *b) {
 
 int eq_iterate(struct eq_backend *b, int timeout_ms) {
     int res = pw_loop_iterate(pw_main_loop_get_loop(b->loop), timeout_ms);
-    if (res == -EINTR) // Go's runtime signals can interrupt the poll
+    if (res == -EINTR) // runtime signals can interrupt the poll
         res = 0;
     if (res < 0 && !b->error)
         set_error(b, res, strerror(-res));
