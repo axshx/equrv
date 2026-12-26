@@ -1,3 +1,4 @@
+use std::fs;
 use std::time::{Duration, Instant};
 
 use anyhow::Result;
@@ -40,6 +41,7 @@ struct App {
     selected: usize,
     screen: Screen,
     hide_details: bool,
+    daemon_running: bool,
     err: Option<String>,
 }
 
@@ -50,6 +52,7 @@ pub fn run(palette: Palette) -> Result<()> {
         selected: 4,
         screen: Screen::Bands,
         hide_details: false,
+        daemon_running: daemon_running(),
         err: None,
     };
 
@@ -78,9 +81,26 @@ fn event_loop(terminal: &mut ratatui::DefaultTerminal, app: &mut App) -> Result<
             if let Ok(s) = settings::read() {
                 app.settings = s;
             }
+            app.daemon_running = daemon_running();
             next_refresh = Instant::now() + REFRESH_EVERY;
         }
     }
+}
+
+fn daemon_running() -> bool {
+    let Ok(entries) = fs::read_dir("/proc") else {
+        return false;
+    };
+    for entry in entries.flatten() {
+        let Ok(cmdline) = fs::read_to_string(entry.path().join("cmdline")) else {
+            continue;
+        };
+        // arguments in /proc end with a null byte
+        if cmdline.ends_with("equrv\0--daemon\0") {
+            return true;
+        }
+    }
+    false
 }
 
 impl App {
@@ -248,11 +268,11 @@ fn draw(app: &App, frame: &mut Frame) {
     let chunks = Layout::vertical([Constraint::Min(0), Constraint::Length(2)]).split(area);
     render_centered(frame, chunks[0], lines, Alignment::Center);
 
-    if !app.hide_details {
-        let hints = "←→ band  ↑↓ gain  p presets  s save  b bypass  ? help  q quit";
-        let footer = Paragraph::new(Line::from(Span::styled(hints, app.muted()))).alignment(Alignment::Center);
-        frame.render_widget(footer, chunks[1]);
-    }
+    let hints =
+        if app.hide_details { "" } else { "←→ band  ↑↓ gain  p presets  s save  b bypass  ? help  q quit" };
+    let warning = if app.daemon_running { "" } else { "daemon not running · equrv --daemon" };
+    let footer = vec![Line::from(Span::styled(hints, app.muted())), Line::from(Span::styled(warning, app.accent()))];
+    frame.render_widget(Paragraph::new(footer).alignment(Alignment::Center), chunks[1]);
 }
 
 fn bands_lines(app: &App) -> Vec<Line<'static>> {
