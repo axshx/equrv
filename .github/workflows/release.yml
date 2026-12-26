@@ -1,0 +1,33 @@
+name: release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        required: true
+
+env:
+  TAG: ${{ inputs.tag || github.event.release.tag_name }}
+
+jobs:
+  binary:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update && sudo apt-get install -y pkg-config libpipewire-0.3-dev
+      - run: cargo build --release --locked
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name="equrv-$TAG-x86_64-linux"
+          mkdir "$name"
+          cp target/release/equrv contrib/systemd/equrv.service README.md LICENSE "$name"
+          tar -czf "$name.tar.gz" "$name"
+          gh release upload "$TAG" "$name.tar.gz"
