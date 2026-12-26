@@ -23,14 +23,14 @@ Nix:
 nix profile install github:axshx/equrv
 ```
 
-Elsewhere, install it with Go. Needs Go 1.24+, a C compiler and the PipeWire
-headers (Debian/Ubuntu: `sudo apt install golang gcc libpipewire-0.3-dev`).
+Elsewhere, install it with Cargo. Needs Rust, `pkg-config`, a C compiler and the
+PipeWire headers (Debian/Ubuntu: `sudo apt install cargo pkg-config gcc libpipewire-0.3-dev`).
 
 ```sh
-go install github.com/axshx/equrv@latest
+cargo install --git https://github.com/axshx/equrv
 ```
 
-It lands in `~/go/bin`; delete it from there to remove it.
+It lands in `~/.cargo/bin`; run `cargo uninstall equrv` to remove it.
 
 ## Run
 
@@ -82,7 +82,6 @@ equrv band 3 set 2.5
 equrv band 3 adjust -0.5
 equrv preamp set -4
 equrv bypass toggle
-equrv status
 ```
 
 ## Themes
@@ -98,8 +97,8 @@ equrv status
 ## Tests
 
 ```sh
-go test -race ./...
-EQURV_INTEGRATION=1 go test -race ./pipewire   # uses a private PipeWire server
+cargo test
+EQURV_INTEGRATION=1 cargo test --test pipewire_integration   # uses a private PipeWire server
 ```
 
 Settings and presets are stored in `~/.local/state/equrv/state.json`.

@@ -1,0 +1,21 @@
+[package]
+name = "equrv"
+version = "0.3.0"
+edition = "2024"
+description = "A 10-band PipeWire equalizer with a terminal UI"
+license = "GPL-3.0-only"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+ctrlc = { version = "3", features = ["termination"] }
+ratatui = "0.29"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[build-dependencies]
+cc = "1"
+pkg-config = "0.3"

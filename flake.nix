@@ -10,15 +10,14 @@
     in
     {
       packages = forAllSystems (pkgs: {
-        default = pkgs.buildGoModule {
+        default = pkgs.rustPlatform.buildRustPackage {
           pname = "equrv";
-          version = "0.2.1";
+          version = "0.3.0";
           src = ./.;
-          vendorHash = "sha256-RNbS40G+8rtwlSJgYLN1puTCytGfXdagQTEs6sIXwnM=";
+          cargoLock.lockFile = ./Cargo.lock;
 
+          nativeBuildInputs = [ pkgs.pkg-config ];
           buildInputs = [ pkgs.pipewire ];
-          # pipewire.go only searches /usr/include
-          env.CGO_CFLAGS = "-I${pkgs.pipewire.dev}/include/pipewire-0.3 -I${pkgs.pipewire.dev}/include/spa-0.2";
 
           postInstall = ''
             install -Dm644 contrib/systemd/equrv.service $out/lib/systemd/user/equrv.service
