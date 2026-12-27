@@ -8,7 +8,7 @@ equalized and your volume keys keep working as before.
 
 ## Install
 
-Arch (installs through pacman, so `sudo pacman -Rns equrv` removes it):
+Arch (installs through pacman, so `sudo pacman -Rns equrv-git` removes it):
 
 ```sh
 git clone https://github.com/axshx/equrv && cd equrv/packaging/arch
